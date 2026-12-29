@@ -46,13 +46,18 @@ class Box:
                 if not r.text:
                     return {"type": "error", "message": "Oops, something went wrong"}
                 else:
-                    msg_string = {"type": "error", "message": f"Something went wrong, oops: {r.text}"}
+                    msg_string = {
+                        "type": "error",
+                        "message": f"Something went wrong, oops: {r.text}",
+                    }
                     return msg_string
             return resp_json
 
     def _get_auth_token(self):
         exp = time.time() + 30
-        random_string = "".join(random.choice(string.ascii_uppercase + string.digits) for _ in range(16))
+        random_string = "".join(
+            random.choice(string.ascii_uppercase + string.digits) for _ in range(16)
+        )
         claim_raw = {
             "iss": self.client_id,
             "sub": self.box_user_id,
@@ -67,18 +72,24 @@ class Box:
         pem_prefix = "-----BEGIN RSA PRIVATE KEY-----\n"  # pragma: allowlist secret
         pem_suffix = "\n-----END RSA PRIVATE KEY-----"
         private_key = "{}{}{}".format(pem_prefix, self.private_key.replace("\\n", "\n"), pem_suffix)
-        signature = jwt.encode(headers=header_raw, payload=claim_raw, key=private_key, algorithm="RS256")
+        signature = jwt.encode(
+            headers=header_raw, payload=claim_raw, key=private_key, algorithm="RS256"
+        )
         data = {
             "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
             "client_id": self.client_id,
             "client_secret": self.client_secret,
             "assertion": signature,
         }
-        token_request_result = self._make_rest_call(url="https://api.box.com/oauth2/token", body=data, method="post")
+        token_request_result = self._make_rest_call(
+            url="https://api.box.com/oauth2/token", body=data, method="post"
+        )
         try:
             access_token = token_request_result["access_token"]
         except Exception:
-            return f"Oops, something went wrong in retrieving access token: {token_request_result!s}"
+            return (
+                f"Oops, something went wrong in retrieving access token: {token_request_result!s}"
+            )
 
         return access_token
 
@@ -89,7 +100,13 @@ class Box:
         body = {"parent_id": parent_id}
         headers = {"Authorization": "Bearer " + str(access_token)}
 
-        result = self._make_rest_call(url="https://upload.box.com/api/2.0/files/content", files=files, body=body, headers=headers, method="post")
+        result = self._make_rest_call(
+            url="https://upload.box.com/api/2.0/files/content",
+            files=files,
+            body=body,
+            headers=headers,
+            method="post",
+        )
 
         return result
 
@@ -99,6 +116,8 @@ class Box:
         headers = {"Authorization": "Bearer " + str(access_token)}
         body = json.dumps({"name": name, "parent": {"id": parent_id}})
 
-        result = self._make_rest_call(url="https://api.box.com/2.0/folders", body=body, headers=headers, method="post")
+        result = self._make_rest_call(
+            url="https://api.box.com/2.0/folders", body=body, headers=headers, method="post"
+        )
 
         return result

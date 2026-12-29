@@ -54,7 +54,9 @@ class BoxConnector(BaseConnector):
         # The status and progress messages are more important.
         access_token = self.box._get_auth_token()
         if access_token is None:
-            self.save_progress("Whoops, something went wrong in retrieving a token: " + str(access_token))
+            self.save_progress(
+                "Whoops, something went wrong in retrieving a token: " + str(access_token)
+            )
             return action_result.set_status(phantom.APP_ERROR)
         headers = {"Authorization": "Bearer " + str(access_token)}
 
@@ -85,12 +87,16 @@ class BoxConnector(BaseConnector):
         try:
             success, _, data = ph_rules.vault_info(vault_id=vault_id)
             if not success:
-                return action_result.set_status(phantom.APP_ERROR, f"Not found vault for {vault_id} id.")
+                return action_result.set_status(
+                    phantom.APP_ERROR, f"Not found vault for {vault_id} id."
+                )
             data = next(iter(data))
             file_path = data.get("path")
             file = open(file_path, "rb")
         except Exception as e:
-            return action_result.set_status(phantom.APP_ERROR, "There was an issue opening the file: " + str(e))
+            return action_result.set_status(
+                phantom.APP_ERROR, "There was an issue opening the file: " + str(e)
+            )
 
         result = self.box._create_file(name=name, parent_id=folder_id, file=file)
 
@@ -103,7 +109,9 @@ class BoxConnector(BaseConnector):
             summary["sha1"] = entries.get("sha1")
             summary = action_result.update_summary(summary)
         else:
-            return action_result.set_status(phantom.APP_ERROR, "There was an issue with the file creation: " + str(result))
+            return action_result.set_status(
+                phantom.APP_ERROR, "There was an issue with the file creation: " + str(result)
+            )
         # Add a dictionary that is made up of the most important values from data into the summary
         # BaseConnector will create a textual message based off of the summary dictionary
         return action_result.set_status(phantom.APP_SUCCESS, "Successfully uploaded file")
@@ -132,7 +140,9 @@ class BoxConnector(BaseConnector):
             summary["folder_id"] = str(result.get("id"))
             summary = action_result.update_summary(summary)
         else:
-            return action_result.set_status(phantom.APP_ERROR, "There was an issue with the folder creation: " + str(result))
+            return action_result.set_status(
+                phantom.APP_ERROR, "There was an issue with the folder creation: " + str(result)
+            )
         # Add a dictionary that is made up of the most important values from data into the summary
         # BaseConnector will create a textual message based off of the summary dictionary
         return action_result.set_status(phantom.APP_SUCCESS, "Successfully created folder")
@@ -220,7 +230,9 @@ if __name__ == "__main__":
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
