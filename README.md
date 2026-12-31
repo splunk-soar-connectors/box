@@ -1,10 +1,10 @@
 # Box
 
-Publisher: Splunk Community \
-Connector Version: 1.0.4 \
-Product Vendor: Box \
-Product Name: Box \
-Minimum Product Version: 5.3.0
+Publisher: Splunk Community <br>
+Connector Version: 1.0.4 <br>
+Product Vendor: Box <br>
+Product Name: Box <br>
+Minimum Product Version: 7.0.0
 
 Perform various actions in a box environment
 
@@ -23,15 +23,15 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
-[upload file](#action-upload-file) - Upload file to a box folder \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
+[upload file](#action-upload-file) - Upload file to a box folder <br>
 [create folder](#action-create-folder) - Create a folder in box
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -46,7 +46,7 @@ No Output
 
 Upload file to a box folder
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -75,7 +75,7 @@ action_result.summary.sha1 | string | | |
 
 Create a folder in box
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -114,7 +114,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
