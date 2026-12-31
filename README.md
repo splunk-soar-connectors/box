@@ -1,7 +1,7 @@
 # Box
 
 Publisher: Splunk Community <br>
-Connector Version: 1.0.4 <br>
+Connector Version: 1.1.0 <br>
 Product Vendor: Box <br>
 Product Name: Box <br>
 Minimum Product Version: 7.0.0
