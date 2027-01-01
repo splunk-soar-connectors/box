@@ -1,5 +1,5 @@
 # --
-# File: box_connector.py
+# This source file is box_connector.py.
 #
 # Copyright (c) 2021-2025 Splunk Inc.
 #

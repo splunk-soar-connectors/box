@@ -1,4 +1,4 @@
-# File: box.py
+# This source file is box.py.
 # Copyright (c) 2021-2025 Splunk Inc.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
